@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= region.name %> - 전국팔도 도장깨기</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1><%= region.name %></h1>
+    <p>이곳에서의 여행 추억을 기록해 보세요.</p>
+    <a href="/" class="back-link">← 전국 지도</a>
+  </header>
+
+  <main>
+    <section>
+      <h2>사진 등록</h2>
+
+      <form action="/<%= region.slug %>/photo" method="POST" class="form-box">
+
+        <label>시·군·구 이름</label>
+        <input
+          type="text"
+          name="city"
+          placeholder="예: 수원, 고양, 성남"
+          required
+        >
+
+        <label>이미지 주소</label>
+        <input
+          type="url"
+          name="image_url"
+          placeholder="https://이미지주소"
+          required
+        >
+
+        <button type="submit">사진 등록</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>여행 사진</h2>
+
+      <% if (photos.length === 0) { %>
+        <p>아직 등록된 사진이 없습니다.</p>
+      <% } else { %>
+
+        <div class="photo-grid">
+
+          <% photos.forEach(photo => { %>
+
+            <div class="photo-card">
+
+              <img
+                src="<%= photo.image_url %>"
+                alt="<%= photo.city %> 여행 사진"
+              >
+
+              <strong><%= photo.city %></strong>
+
+              <!-- 친구들의 코멘트 -->
+              <div class="photo-comments">
+
+                <h3>친구들의 추억</h3>
+
+                <% if (photo.comments.length === 0) { %>
+                  <p>아직 등록된 추억이 없습니다.</p>
+                <% } else { %>
+
+                  <% photo.comments.forEach(comment => { %>
+                    <div class="memory-card">
+                      <strong><%= comment.nickname %></strong>
+                      <p><%= comment.content %></p>
+                    </div>
+                  <% }) %>
+
+                <% } %>
+
+              </div>
+
+              <!-- 코멘트 등록 -->
+              <form
+                action="/<%= region.slug %>/photo/<%= photo.id %>/comment"
+                method="POST"
+                class="form-box"
+              >
+
+                <h3>코멘트 남기기</h3>
+
+                <label>닉네임</label>
+                <input
+                  type="text"
+                  name="nickname"
+                  placeholder="닉네임"
+                  maxlength="50"
+                  required
+                >
+
+                <label>추억 한마디</label>
+                <textarea
+                  name="content"
+                  placeholder="이 사진에 대한 추억을 남겨주세요."
+                  maxlength="500"
+                  required
+                ></textarea>
+
+                <button type="submit">코멘트 등록</button>
+
+              </form>
+
+              <!-- 사진 삭제 -->
+              <form
+                action="/<%= region.slug %>/photo/<%= photo.id %>/delete"
+                method="POST"
+                onsubmit="return confirm('이 사진과 사진에 달린 모든 코멘트를 삭제할까요?');"
+              >
+                <button type="submit">사진 삭제</button>
+              </form>
+
+            </div>
+
+          <% }) %>
+
+        </div>
+
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
+

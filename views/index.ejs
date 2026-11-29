@@ -1,0 +1,223 @@
+
+<%
+const regionCards = [
+  { name: "서울특별시", slug: "seoul", city: "서울", image: "https://i.ibb.co/qYVYC2sz/Kakao-Talk-20261127-191010347-11.jpg" },
+  { name: "부산광역시", slug: "busan", city: "부산", image: "https://i.ibb.co/4wbJ2rGD/Kakao-Talk-20261127-191010347-04.jpg" },
+  { name: "대구광역시", slug: "daegu", city: "대구" },
+  { name: "인천광역시", slug: "incheon", city: "인천", image: "https://i.ibb.co/0RCzDwNS/Kakao-Talk-20261127-191010347-01.jpg" },
+  { name: "광주광역시", slug: "gwangju", city: "광주", image: "https://i.ibb.co/d4jVHwDQ/Kakao-Talk-20261127-191010347-08.jpg" },
+  { name: "대전광역시", slug: "daejeon", city: "대전", image: "https://i.ibb.co/7dd9bxv0/Kakao-Talk-20261127-191010347-09.jpg" },
+  { name: "울산광역시", slug: "ulsan", city: "울산" },
+  { name: "세종특별자치시", slug: "sejong", city: "세종" },
+  { name: "경기도", slug: "gyeonggi", city: "수원", image: "https://i.ibb.co/Gvr3Mp3f/Kakao-Talk-20261127-191010347-02.jpg" },
+  { name: "강원특별자치도", slug: "gangwon", city: "춘천", image: "https://i.ibb.co/GQRjdqT3/Kakao-Talk-20261127-191010347.jpg" },
+  { name: "충청북도", slug: "chungbuk", city: "충북" },
+  { name: "충청남도", slug: "chungnam", city: "천안", image: "https://i.ibb.co/SwtYxJ3k/Kakao-Talk-20261127-191010347-12.jpg" },
+  { name: "전북특별자치도", slug: "jeonbuk", city: "전북" },
+  { name: "전라남도", slug: "jeonnam", city: "여수", image: "https://i.ibb.co/8nBHXYCm/Kakao-Talk-20261127-191010347-05.jpg" },
+  { name: "경상북도", slug: "gyeongbuk", city: "경주", image: "https://i.ibb.co/gL13D6JJ/Kakao-Talk-20261127-191010347-06.jpg" },
+  { name: "경상남도", slug: "gyeongnam", city: "창원", image: "https://i.ibb.co/Psy5Zwst/Kakao-Talk-20261127-191010347-07.jpg" },
+  { name: "제주특별자치도", slug: "jeju", city: "제주" }
+];
+%>
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전국팔도 도장깨기</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #f7f8f5;
+      color: #333;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+      color: #365c4b;
+      font-size: 34px;
+    }
+
+    header p {
+      margin: 0;
+      color: #82958a;
+      font-size: 14px;
+    }
+
+    .map-section {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .map-section h2,
+    .photo-section h2 {
+      color: #365c4b;
+      margin-bottom: 20px;
+    }
+
+    .map-wrapper {
+      overflow-x: auto;
+    }
+
+    .map-wrapper img {
+      display: block;
+      width: 740px;
+      height: 887px;
+      margin: 0 auto;
+    }
+
+    .photo-section h2 {
+      text-align: center;
+    }
+
+    .region-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .region-card {
+      display: block;
+      overflow: hidden;
+      background: white;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #333;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      transition: transform 0.2s;
+    }
+
+    .region-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .region-card img,
+    .no-photo {
+      display: block;
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .no-photo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #edf1ed;
+      color: #9aa79e;
+      font-size: 14px;
+    }
+
+    .region-info {
+      padding: 13px;
+      text-align: center;
+    }
+
+    .region-info h3 {
+      margin: 0 0 5px;
+      font-size: 17px;
+    }
+
+    .region-info p {
+      margin: 0;
+      color: #82958a;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      .region-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      header h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <h1>전국팔도 도장깨기</h1>
+    <p>청춘은 바로 지금, 청바지~~</p>
+  </header>
+
+  <section class="map-section">
+    <h2>대한민국 여행 지도</h2>
+    <p>지역 클릭 시 상세정보 확인 및 한 마디 등록 가능</p>
+    <div class="map-wrapper">
+      <img
+        src="/images/national_travel_photo_map.png"
+        width="740"
+        height="887"
+        usemap="#korea17"
+        alt="대한민국 17개 시·도 이미지맵">
+
+      <map name="korea17" id="korea17">
+        <area shape="poly" coords="210,171,238,166,257,181,255,205,238,216,216,207,204,190" href="/seoul" alt="서울특별시" title="서울특별시">
+        <area shape="poly" coords="535,642,579,641,588,665,574,687,545,680,528,661" href="/busan" alt="부산광역시" title="부산광역시">
+        <area shape="poly" coords="438,526,471,520,489,540,481,570,452,580,432,558" href="/daegu" alt="대구광역시" title="대구광역시">
+        <area shape="poly" coords="179,143,204,139,220,153,216,176,196,185,180,171" href="/incheon" alt="인천광역시" title="인천광역시">
+        <area shape="poly" coords="142,631,173,624,193,641,184,664,157,670,139,652" href="/gwangju" alt="광주광역시" title="광주광역시">
+	<area shape="poly"coords="273,419,284,416,299,418,312,418,322,429,319,440,310,449,316,462,305,472,288,472,278,463,267,458,264,445,270,434"href="/daejeon"alt="대전광역시"title="대전광역시">       
+        <area shape="poly" coords="563,581,610,579,627,604,615,637,582,645,561,622" href="/ulsan" alt="울산광역시" title="울산광역시">
+        <area shape="poly" coords="270,305,304,301,322,322,310,345,281,347,263,329" href="/sejong" alt="세종특별자치시" title="세종특별자치시">
+        <area shape="poly" coords="185,57,347,57,378,102,356,155,366,205,343,274,309,318,236,326,206,284,183,232,174,183,190,136,218,105" href="/gyeonggi" alt="경기도" title="경기도">
+        <area shape="poly" coords="278,15,488,15,516,83,546,143,582,213,618,300,584,331,510,323,458,295,400,302,363,278,378,223,355,166,365,110,330,72" href="/gangwon" alt="강원특별자치도" title="강원특별자치도">
+        <area shape="poly" coords="303,292,390,285,441,304,461,354,444,414,415,468,369,512,323,550,286,526,297,474,270,425,277,370" href="/chungbuk" alt="충청북도" title="충청북도">
+        <area shape="poly" coords="101,286,177,285,222,305,273,315,283,365,267,410,242,462,198,477,153,459,142,412,118,383,102,344" href="/chungnam" alt="충청남도" title="충청남도">
+        <area shape="poly" coords="145,462,202,469,251,455,291,476,326,515,354,566,329,621,282,638,231,619,183,631,144,608,126,561,137,511" href="/jeonbuk" alt="전북특별자치도" title="전북특별자치도">
+        <area shape="poly" coords="87,604,143,606,183,623,230,620,281,635,321,671,330,725,302,779,253,824,190,817,133,784,91,738,83,680" href="/jeonnam" alt="전라남도" title="전라남도">
+        <area shape="poly" coords="444,301,509,312,582,315,623,355,624,425,638,481,615,531,583,565,548,584,507,574,481,550,489,516,457,482,429,438,415,392" href="/gyeongbuk" alt="경상북도" title="경상북도">
+        <area shape="poly" coords="316,573,367,547,420,551,458,572,505,573,550,582,563,623,548,668,508,703,454,728,403,739,359,716,327,680,301,641" href="/gyeongnam" alt="경상남도" title="경상남도">
+        <area shape="poly" coords="559,778,692,777,695,831,673,850,601,850,559,834" href="/jeju" alt="제주특별자치도" title="제주특별자치도">
+      </map>
+    </div>
+  </section>
+
+  <section class="photo-section">
+    <h2>지역별 여행 기록</h2>
+
+    <div class="region-grid">
+      <% regionCards.forEach(region => { %>
+        <a class="region-card" href="/<%= region.slug %>">
+          <% if (region.image) { %>
+            <img src="<%= region.image %>" alt="<%= region.name %> 여행 사진">
+          <% } else { %>
+            <div class="no-photo">아직 등록된 사진이 없어요</div>
+          <% } %>
+
+          <div class="region-info">
+            <h3><%= region.name %></h3>
+            <p><%= region.city %></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
+

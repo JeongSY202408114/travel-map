@@ -1,0 +1,297 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f7f3;
+  color: #303b35;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+/* 상단 */
+header {
+  padding: 35px 20px;
+  background: #344b3e;
+  color: white;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+header p {
+  margin-top: 10px;
+  color: #d9e3d9;
+  font-size: 14px;
+}
+
+/* 전체 영역 */
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 45px auto;
+}
+
+section {
+  margin-bottom: 55px;
+}
+
+h2 {
+  margin-bottom: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dce2dc;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* 지도 */
+.map-section {
+  padding: 30px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+.korea-map {
+  display: block;
+  width: 100%;
+  max-width: 740px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.notice {
+  padding: 40px 20px;
+  background: #f4f5f1;
+  border-radius: 12px;
+  color: #777;
+}
+
+/* 지역 목록 */
+.region-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.region-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 14px;
+  color: #303b35;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.region-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.region-card img,
+.empty-photo {
+  display: block;
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+}
+
+.empty-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef0eb;
+  color: #9ba39a;
+  font-size: 14px;
+}
+
+.region-card strong {
+  display: block;
+  padding: 15px 10px;
+  font-size: 15px;
+}
+
+/* 입력 폼 */
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e7eae5;
+  border-radius: 14px;
+}
+
+.form-box label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #dce1da;
+  border-radius: 8px;
+  background: #fbfcfa;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #66866d;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #496b53;
+  color: white;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #344b3e;
+}
+
+/* 사진 갤러리 */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.photo-card {
+  overflow: hidden;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.photo-card strong {
+  display: block;
+  padding: 15px;
+}
+
+/* 추억 목록 */
+.memory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.memory-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid #e7eae5;
+  border-radius: 12px;
+}
+
+.memory-card strong {
+  color: #496b53;
+}
+
+.memory-card span {
+  margin-left: 10px;
+  color: #888;
+  font-size: 13px;
+}
+
+.memory-card p {
+  margin: 14px 0;
+  line-height: 1.6;
+}
+
+.memory-card small {
+  color: #999;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #e2e9df;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  header {
+    padding: 28px 15px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  main {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .map-section {
+    padding: 15px;
+  }
+
+  .region-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .region-card img,
+  .empty-photo {
+    height: 110px;
+  }
+}
+/* 사진 아래 지역명 */
+.photo-card > strong {
+  font-size: 22px;
+  display: block;
+  margin-top: 10px;
+}
+
+/* 친구들의 추억 제목 */
+.photo-comments h3 {
+  font-size: 15px;
+  margin-left: 10px;
+} 
+.photo-comments p {
+  margin-left: 10px;
+}
+.photo-comments strong {
+  margin-left: -5px;
+}
