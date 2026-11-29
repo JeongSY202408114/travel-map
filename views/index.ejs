@@ -1,26 +1,11 @@
 
-<%
-const regionCards = [
-  { name: "서울특별시", slug: "seoul", city: "서울", image: "https://i.ibb.co/qYVYC2sz/Kakao-Talk-20261127-191010347-11.jpg" },
-  { name: "부산광역시", slug: "busan", city: "부산", image: "https://i.ibb.co/4wbJ2rGD/Kakao-Talk-20261127-191010347-04.jpg" },
-  { name: "대구광역시", slug: "daegu", city: "대구" },
-  { name: "인천광역시", slug: "incheon", city: "인천", image: "https://i.ibb.co/0RCzDwNS/Kakao-Talk-20261127-191010347-01.jpg" },
-  { name: "광주광역시", slug: "gwangju", city: "광주", image: "https://i.ibb.co/d4jVHwDQ/Kakao-Talk-20261127-191010347-08.jpg" },
-  { name: "대전광역시", slug: "daejeon", city: "대전", image: "https://i.ibb.co/7dd9bxv0/Kakao-Talk-20261127-191010347-09.jpg" },
-  { name: "울산광역시", slug: "ulsan", city: "울산" },
-  { name: "세종특별자치시", slug: "sejong", city: "세종" },
-  { name: "경기도", slug: "gyeonggi", city: "수원", image: "https://i.ibb.co/Gvr3Mp3f/Kakao-Talk-20261127-191010347-02.jpg" },
-  { name: "강원특별자치도", slug: "gangwon", city: "춘천", image: "https://i.ibb.co/GQRjdqT3/Kakao-Talk-20261127-191010347.jpg" },
-  { name: "충청북도", slug: "chungbuk", city: "충북" },
-  { name: "충청남도", slug: "chungnam", city: "천안", image: "https://i.ibb.co/SwtYxJ3k/Kakao-Talk-20261127-191010347-12.jpg" },
-  { name: "전북특별자치도", slug: "jeonbuk", city: "전북" },
-  { name: "전라남도", slug: "jeonnam", city: "여수", image: "https://i.ibb.co/8nBHXYCm/Kakao-Talk-20261127-191010347-05.jpg" },
-  { name: "경상북도", slug: "gyeongbuk", city: "경주", image: "https://i.ibb.co/gL13D6JJ/Kakao-Talk-20261127-191010347-06.jpg" },
-  { name: "경상남도", slug: "gyeongnam", city: "창원", image: "https://i.ibb.co/Psy5Zwst/Kakao-Talk-20261127-191010347-07.jpg" },
-  { name: "제주특별자치도", slug: "jeju", city: "제주" }
-];
-%>
 
+<%
+const regionCards = regions.map(r => ({
+  ...r,
+  image: representativePhotos[r.slug]
+}));
+%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
